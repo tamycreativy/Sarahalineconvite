@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Convite Sara Aline · 15 anos</title>
+<meta name="description" content="Convite especial · 15 anos da Sara Aline">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convite Especial · Sara Aline, 15 anos">
+<meta property="og:description" content="Você está convidado(a) para celebrar este dia tão especial. Toque para abrir.">
+<meta property="og:url" content="https://creativyconvites.com.br/Sarahalineconvite/">
+<meta property="og:image" content="https://creativyconvites.com.br/Sarahalineconvite/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://creativyconvites.com.br/Sarahalineconvite/preview.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#cfd9ef;overflow:hidden;font-family:'Cormorant Garamond',Georgia,serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100dvh*.5625));height:100dvh;overflow:hidden;background:#e9e2d8}
+#stage>img,#stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#vA{opacity:0}#vA.on{opacity:1}
+#capa{z-index:5;transition:opacity .35s}#capa.off{opacity:0;pointer-events:none}
+#info{z-index:3;opacity:0}#info.on{opacity:1}
+
+/* capa: textos manuscritos */
+#abrir{position:absolute;z-index:6;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .35s;
+  font-family:'Pinyon Script','Great Vibes',cursive;color:#27408f;text-shadow:0 0 12px #fff,0 0 5px #fff,0 2px 8px #ffffffcc}
+#abrir{top:13.9%;font-size:calc(var(--sw,390px)*.105);line-height:1.1}
+#abrir.off{opacity:0}
+@keyframes pulso{50%{opacity:.65;transform:scale(.97)}}
+#capaBtn{position:absolute;inset:0;z-index:7;border:0;background:none;cursor:pointer}
+#capaBtn.off{display:none}
+
+/* pergaminho: escrita à mão */
+#escrita{position:absolute;z-index:4;pointer-events:none;inset:0;transform-origin:50% 32.5%}
+#folha{position:absolute;left:28%;width:44%;top:9%;height:47%;
+  font-family:'Pinyon Script','Great Vibes',cursive;color:#1f3a8a;line-height:1.28;text-align:center;overflow:hidden}
+#folha p{margin:0 0 .5em}
+#folha .w{display:inline-block;clip-path:inset(-30% 100% -30% -5%);white-space:pre}
+#folha .w.s{clip-path:none}
+#folha .w.ev{transition:transform 1.3s ease-in,filter 1.3s ease-in,opacity 1.1s ease-in;transform:translateY(-.9em) scale(1.12);filter:blur(7px);opacity:0}
+#pena{position:absolute;z-index:5;width:calc(var(--sw,390px)*.075);height:calc(var(--sw,390px)*.075);opacity:0;transition:opacity .25s;pointer-events:none;margin:0}
+#pena.on{opacity:1}
+
+/* botões da página de informações */
+.hs{position:absolute;z-index:8;display:none;border:0;background:none;padding:0;cursor:pointer;border-radius:999px;-webkit-appearance:none}
+.hs.on{display:block}
+.hs:active{background:#27408f22}
+#hC{left:17%;top:68.2%;width:66%;height:6.2%}
+#hL{left:17%;top:74.3%;width:66%;height:6.1%}
+#hP{left:17%;top:80.4%;width:66%;height:6.3%}
+
+/* folhas internas */
+.sheet{position:absolute;inset:0;z-index:20;display:none;background:#e9e2d8}
+.sheet.on{display:block}
+.sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voltar{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2;width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;
+  font:600 22px/1 'Cormorant Garamond',Georgia,serif;color:#27408f;background:#fbf5e9ee;border:1.5px solid #c9a870;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px #0003}
+/* RSVP */
+#rsvp{background:#1d2a5acc}
+.card{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);background:linear-gradient(#fbf5e9,#f1e6d0);border:2px solid #c9a870;border-radius:20px;padding:22px 20px 20px;text-align:center;color:#27408f;box-shadow:0 12px 40px #0006}
+.card h2{margin:0 0 4px;font-family:'Pinyon Script','Great Vibes',cursive;font-weight:400;font-size:calc(var(--sw,390px)*.1)}
+.card p{margin:0 0 12px;font-size:17px;font-style:italic;font-weight:600}
+.card input{width:100%;font:600 18px 'Cormorant Garamond',Georgia,serif;color:#27408f;background:#fff9;border:1.5px solid #9fb2dd;border-radius:12px;padding:11px 14px;margin:0 0 10px;outline:none;text-align:center;-webkit-user-select:text;user-select:text}
+.card button.go{font-family:'Pinyon Script','Great Vibes',cursive;font-size:calc(var(--sw,390px)*.075);color:#fff;background:linear-gradient(#5a78c9,#27408f);border:2px solid #c9a870;border-radius:999px;padding:.1em 1.4em .22em;cursor:pointer;box-shadow:0 4px 0 #1a2c6b}
+.card .x{position:absolute;right:8px;top:4px;width:40px;height:40px;border:0;background:none;font-size:30px;color:#27408f;cursor:pointer}
+#toast{position:absolute;z-index:30;left:50%;bottom:9%;transform:translateX(-50%);background:#27408f;color:#fff;border-radius:999px;padding:10px 20px;font-size:17px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="vB" src="v1_abrir.mp4" poster="capa.jpg" playsinline preload="auto"></video>
+  <video id="vA" src="v2_salao.mp4" playsinline preload="auto"></video>
+  <img id="info" src="info.jpg" alt="Convite Sara Aline, 15 anos. Dia 20 de Janeiro às 19:00">
+
+  <div id="escrita" aria-live="polite">
+    <div id="folha"></div>
+    <svg id="pena" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><path d="M33 3C24 6 14 15 10 27l3 3C25 26 31 14 33 3z" fill="#f4ece0" stroke="#27408f" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 27 5 36l9-4z" fill="#27408f"/><path d="M13 29C18 21 24 13 31 6" stroke="#27408f" stroke-width="1" fill="none"/></g></svg>
+  </div>
+
+  <img id="capa" src="capa.jpg" alt="Caixa de veludo azul com camafeu">
+  <div id="abrir">Clique para abrir</div>
+  <button id="capaBtn" aria-label="Abrir o convite"></button>
+
+  <button class="hs" id="hC" aria-label="Confirmar presença"></button>
+  <button class="hs" id="hL" aria-label="Local da festa"></button>
+  <button class="hs" id="hP" aria-label="Dicas de presentes"></button>
+
+  <div class="sheet" id="presentes"><img src="presentes.jpg" alt="Dicas para presentear: perfumes doces, joias, roupas tamanho M, tênis Nike tamanho 36, cosméticos, maquiagens Boca Rosa, Catharine Hill e Nina Secrets, livros de romance"><button class="voltar" id="pVolta" aria-label="Voltar ao convite">&#8592;</button></div>
+  <div class="sheet" id="rsvp">
+    <div class="card"><button class="x" id="rVolta" aria-label="Fechar">&times;</button>
+      <h2>Confirmar presença</h2><p>Sara Aline · 20 de Janeiro, 19:00</p>
+      <input id="rNome" type="text" maxlength="60" placeholder="Seu nome" autocomplete="name">
+      <input id="rQtd" type="text" inputmode="numeric" maxlength="2" placeholder="Quantas pessoas vão (com você)?">
+      <button class="go" id="rEnviar">Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* ================= CONFIGURAÇÃO ================= */
+const CONFIG = {
+  musica: 'musica.mp3',   // música de fundo (volume baixo); se o arquivo não existir, fica sem música
+  volMusica: .18,
+  whatsapp: '',          // ex.: '5585999999999' (DDI+DDD+número, só dígitos)
+  local: 'Di Magific Buffet',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Di Magific Buffet'),   // abre a busca do local no Google Maps (pode trocar pelo link exato)
+  // Falas da Lady (o texto que a mão escreve, em sincronia com cada áudio)
+  falas: [
+    { audio: 'lady1.mp3', voz: [[0, 4.14], [4.68, 7.08], [7.6, 11.3], [11.6, 13.82]],
+      // uma frase para cada trecho falado (separados pelas pausas do áudio)
+      texto: ['Queridos leitores, esta autora tem a honra de anunciar:', 'a temporada mais aguardada chegou.', 'A senhorita Sara Aline fará sua estreia na sociedade,', 'completando 15 primaveras.'] },
+    { audio: 'lady2.mp3', voz: [[0, 4.29], [5.05, 5.78], [6.14, 7.78]],
+      texto: ['E você está sendo convidado para celebrar este dia tão especial.', 'Com carinho,', 'Lady Whistledown.'] }
+  ],
+  pausaEntreFalas: 0.7,   // segundos entre uma fala e outra
+  pausaAntesDeContinuar: 1.0 // segundos parado depois de escrever, antes do vídeo seguir
+};
+// Movimento do pergaminho no vídeo do salão (a câmera entra no papel): [tempo, zoom, deslocamento vertical (fração da tela), opacidade]
+const ZOOM = [[0,1,0,1],[1.2,1,0,1],[2.0,1.32,.04,1],[2.45,1.42,.05,1],[3.1,1.48,.05,0]];
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), vA = $('#vA'), vB = $('#vB'), folha = $('#folha'), esc = $('#escrita'), pena = $('#pena');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function sizeVar() { stage.style.setProperty('--sw', stage.getBoundingClientRect().width + 'px'); }
+sizeVar(); window.addEventListener('resize', sizeVar);
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* ================= áudio (Web Audio: toca na hora certa mesmo no celular) ================= */
+let ac = null; const bufs = {};
+function audioInit() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (_) {} }
+function tocar(file, vol, loop) {
+  return loadAudio(file).then(b => { if (!b || !ac) return null; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = !!loop; g.gain.value = vol; s.connect(g); g.connect(ac.destination); s.start(); return {s, g}; });
+}
+async function loadAudio(file) {
+  if (bufs[file]) return bufs[file];
+  try { const r = await fetch(file); bufs[file] = await ac.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('audio', e); bufs[file] = null; }
+  return bufs[file];
+}
+
+/* ================= escrita à mão sincronizada com a voz ================= */
+let tracks = [];
+function montarTexto() {
+  folha.innerHTML = ''; tracks = [];
+  CONFIG.falas.forEach(f => {
+    const p = document.createElement('p'); const words = [], cum = []; let base = 0;
+    f.texto.forEach((frase, j) => {
+      const ws = frase.trim().split(/\s+/), dur = f.voz[j][1] - f.voz[j][0], chars = frase.trim().length + ws.length; let c = 0;
+      ws.forEach((w, i) => {
+        const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w + ' '; p.appendChild(sp); words.push(sp);
+        cum.push(base + c / chars * dur); c += w.length + 1;
+      });
+      base += dur;
+    });
+    folha.appendChild(p);
+    const tot = base; cum.push(tot);
+    tracks.push({f, words, cum, tot});
+  });
+  // encolhe a letra até caber no pergaminho
+  let fs = parseFloat(getComputedStyle(stage).getPropertyValue('--sw')) * .068;
+  folha.style.fontSize = fs + 'px';
+  let n = 0; while (folha.scrollHeight > folha.clientHeight + 1 && n++ < 40) { fs *= .96; folha.style.fontSize = fs + 'px'; }
+}
+const tauOf = (t, voz) => voz.reduce((a, v) => a + clamp(t - v[0], 0, v[1] - v[0]), 0);
+function posPena(w, p) {
+  const fr = folha.getBoundingClientRect(), wr = w.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  const x = wr.left + wr.width * p - sr.left, y = wr.top + wr.height * .9 - sr.top;
+  const ps = pena.getBoundingClientRect().width; pena.style.left = (x - ps * .1) + 'px'; pena.style.top = (y - ps * .92) + 'px';
+}
+function escrever(tr) {
+  return new Promise(async res => {
+    const buf = await loadAudio(tr.f.audio);
+    let src; const t0b = performance.now() + 80;
+    if (buf && ac) { src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start(ac.currentTime + .08); }
+    const clock = () => (performance.now() - t0b) / 1000;
+    pena.classList.add('on');
+    const fim = tr.tot + .05; let ult = -1;
+    (function tick() {
+      const tau = tauOf(Math.max(0, clock()), tr.f.voz), W = tr.words;
+      let ativo = -1;
+      for (let i = 0; i < W.length; i++) {
+        const a = tr.cum[i], b = tr.cum[i + 1], p = clamp((tau - a) / Math.max(.001, b - a), 0, 1);
+        if (p >= 1) { if (!W[i].classList.contains('s')) { W[i].classList.add('s'); } }
+        else { W[i].style.clipPath = 'inset(-30% ' + ((1 - p) * 100) + '% -30% -5%)'; if (p > 0 && ativo < 0) { ativo = i; posPena(W[i], p); } }
+      }
+      if (tau >= tr.tot - .001 && clock() > fim) { pena.classList.remove('on'); return res(); }
+      requestAnimationFrame(tick);
+    })();
+  });
+}
+const esperar = s => new Promise(r => setTimeout(r, s * 1000));
+
+/* ================= fluxo ================= */
+let started = false;
+function pronto(v) { return v.readyState >= 3 ? Promise.resolve() : new Promise(r => { v.addEventListener('canplay', r, {once: true}); setTimeout(r, 4000); }); }
+async function abrir() {
+  if (started) return; started = true; audioInit();
+  $('#capaBtn').classList.add('off'); $('#abrir').classList.add('off');
+  vB.muted = false;
+  let pr = vB.play();                       // começa já, sem esperar nada
+  setTimeout(() => $('#capa').classList.add('off'), 250);
+  setTimeout(() => { CONFIG.falas.forEach(f => loadAudio(f.audio)); }, 2500);   // decodifica as vozes depois, sem atrapalhar o início
+  setTimeout(() => { try { vA.load(); } catch (_) {} }, 3500);
+  setTimeout(() => { if (CONFIG.musica) tocar(CONFIG.musica, CONFIG.volMusica, true); }, 600);
+  try { await pr; } catch (_) { vB.muted = true; try { await vB.play(); } catch (__) {} }
+  await new Promise(r => { vB.addEventListener('ended', r, {once: true}); const g = () => { if (vB.duration && vB.currentTime >= vB.duration - .04) { vB.pause(); r(); } else requestAnimationFrame(g); }; g(); });
+  // vídeo parado no pergaminho aberto → a mão escreve, falas em sequência
+  try { await document.fonts.ready; } catch (_) {}
+  montarTexto();
+  for (let i = 0; i < tracks.length; i++) { await escrever(tracks[i]); if (i < tracks.length - 1) await esperar(CONFIG.pausaEntreFalas); }
+  await esperar(CONFIG.pausaAntesDeContinuar);
+  // segue o vídeo: a câmera entra no pergaminho (o texto fica até o papel sair)
+  await pronto(vA);
+  vA.currentTime = 0;
+  vA.muted = false;
+  try { await vA.play(); } catch (_) { vA.muted = true; try { await vA.play(); } catch (__) {} }
+  vA.classList.add('on');
+  seguirZoom(); evaporar();
+  vA.addEventListener('ended', travar, {once: true});
+  (function vigia() { if (travado) return; if (vA.duration && vA.currentTime >= vA.duration - .06) { travar(); return; } requestAnimationFrame(vigia); })();
+}
+function evaporar() {
+  const ws = Array.from(folha.querySelectorAll('.w'));
+  ws.forEach(w => { w.style.transitionDelay = (Math.random() * .7).toFixed(2) + 's'; });
+  const iniciar = () => { if (travado) return; if (vA.currentTime >= 1.15) ws.forEach(w => { w.classList.add('s'); w.classList.add('ev'); }); else requestAnimationFrame(iniciar); };
+  iniciar();
+}
+function seguirZoom() {
+  (function f() {
+    if (travado) return; const t = vA.currentTime; let k = ZOOM.length - 1;
+    for (let i = 0; i < ZOOM.length - 1; i++) if (t < ZOOM[i + 1][0]) { k = i; break; }
+    const a = ZOOM[k], b = ZOOM[Math.min(k + 1, ZOOM.length - 1)], u = b[0] === a[0] ? 1 : clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+    const L = i => a[i] + (b[i] - a[i]) * u, h = stage.getBoundingClientRect().height;
+    esc.style.transform = 'translateY(' + (L(2) * h) + 'px) scale(' + L(1) + ')'; esc.style.opacity = L(3);
+    if (t < 3.2) requestAnimationFrame(f); else esc.style.display = 'none';
+  })();
+}
+let travado = false;
+function travar() {
+  if (travado) return; travado = true; esc.style.display = 'none';
+  $('#info').classList.add('on'); vA.pause();
+  ['hC', 'hL', 'hP'].forEach(id => $('#' + id).classList.add('on'));
+}
+$('#capaBtn').addEventListener('click', abrir);
+
+/* ================= botões ================= */
+$('#hP').addEventListener('click', () => $('#presentes').classList.add('on'));
+$('#pVolta').addEventListener('click', () => $('#presentes').classList.remove('on'));
+$('#hL').addEventListener('click', () => {
+  if (CONFIG.mapa) window.open(CONFIG.mapa, '_blank', 'noopener'); else toast('O endereço será informado em breve');
+});
+$('#hC').addEventListener('click', () => $('#rsvp').classList.add('on'));
+$('#rVolta').addEventListener('click', () => $('#rsvp').classList.remove('on'));
+$('#rEnviar').addEventListener('click', () => {
+  const nome = $('#rNome').value.trim(), qtd = $('#rQtd').value.trim();
+  if (!nome) { toast('Escreva o seu nome'); return; }
+  if (!CONFIG.whatsapp) { toast('Confirmação pelo WhatsApp em breve'); return; }
+  const msg = 'Olá! Confirmo presença no aniversário de 15 anos da Sara Aline. Nome: ' + nome + (qtd ? ' · Pessoas: ' + qtd : '');
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+window.__sara = {tracks: () => tracks, get travado() { return travado; }};
+})();
+</script>
+</body>
+</html>
