@@ -23,14 +23,16 @@ html,body{margin:0;height:100%;background:#cfd9ef;overflow:hidden;font-family:'C
 #stage{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100dvh*.5625));height:100dvh;overflow:hidden;background:#e9e2d8}
 #stage>img,#stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #vA{opacity:0}#vA.on{opacity:1}
-/* TABLET / PC (tela mais larga que o celular): laterais com fundo no tema (seda marfim e azul porcelana) e filete dourado */
+/* TABLET / PC (tela mais larga que o celular): a arte cobre a tela inteira no tablet (corte máx. ~11% no topo/base); nas telas bem largas, laterais com fundo no tema (seda marfim e azul porcelana) e filete dourado */
 @media (min-aspect-ratio:9/16){
   html,body{background:
     radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.8),transparent 55%),
     radial-gradient(ellipse at 85% 88%,rgba(255,243,220,.75),transparent 55%),
     repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 14px,rgba(140,168,222,.04) 14px 30px),
     linear-gradient(180deg,#c9d7f0,#b0c2e6 52%,#d9cfbd)}
-  #stage{box-shadow:0 0 0 1.5px rgba(201,168,112,.9),0 0 30px rgba(201,168,112,.4),0 0 80px rgba(60,90,175,.32)}
+  #stage{--h:min(max(100dvh,calc(100vw*16/9)),112dvh);--off:calc((var(--h) - 100dvh)/2);top:50%;bottom:auto;height:var(--h);width:calc(var(--h)*.5625);transform:translate(-50%,-50%);
+    box-shadow:0 0 0 1.5px rgba(201,168,112,.9),0 0 30px rgba(201,168,112,.4),0 0 80px rgba(60,90,175,.32)}
+  .voltar{top:calc(env(safe-area-inset-top,0px) + 10px + var(--off,0px))}
 }
 #capa{z-index:5;transition:opacity .35s}#capa.off{opacity:0;pointer-events:none}
 #info{z-index:3;opacity:0}#info.on{opacity:1}
