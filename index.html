@@ -95,7 +95,6 @@ html,body{margin:0;height:100%;background:#cfd9ef;overflow:hidden;font-family:'C
   </div>
 
   <img id="capa" src="capa.jpg" alt="Caixa de veludo azul com camafeu">
-  <div id="abrir">Clique para abrir</div>
   <button id="capaBtn" aria-label="Abrir o convite"></button>
 
   <button class="hs" id="hC" aria-label="Confirmar presença"></button>
@@ -214,7 +213,7 @@ let started = false;
 function pronto(v) { return v.readyState >= 3 ? Promise.resolve() : new Promise(r => { v.addEventListener('canplay', r, {once: true}); setTimeout(r, 4000); }); }
 async function abrir() {
   if (started) return; started = true; audioInit();
-  $('#capaBtn').classList.add('off'); $('#abrir').classList.add('off');
+  $('#capaBtn').classList.add('off');
   vB.muted = false;
   let pr = vB.play();                       // começa já, sem esperar nada
   setTimeout(() => $('#capa').classList.add('off'), 250);
